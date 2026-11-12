@@ -1,0 +1,295 @@
+openapi: 3.0.3
+info:
+  title: JerokySys - Microservicio Personas
+  description: API CRUD para estudiantes, tutores e instructores. Usa entidades y DTOs compartidos de commons.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8084
+    description: Servicio local directo
+tags:
+  - name: Students
+  - name: Guardians
+  - name: Instructors
+paths:
+  /students:
+    get:
+      tags: [Students]
+      summary: Lista estudiantes paginados
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/Direction'
+      responses:
+        '200':
+          description: Página de estudiantes
+    post:
+      tags: [Students]
+      summary: Registra un estudiante
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Student' }
+      responses:
+        '201': { description: Estudiante creado }
+        '400': { description: Datos inválidos o tutor inexistente }
+  /students/all:
+    get:
+      tags: [Students]
+      summary: Lista todos los estudiantes
+      responses:
+        '200': { description: Lista de estudiantes }
+  /students/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Students]
+      summary: Obtiene un estudiante
+      responses:
+        '200': { description: Estudiante encontrado }
+        '400': { description: Estudiante inexistente }
+    put:
+      tags: [Students]
+      summary: Actualiza un estudiante
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Student' }
+      responses:
+        '200': { description: Estudiante actualizado }
+    patch:
+      tags: [Students]
+      summary: Actualiza parcialmente un estudiante
+      description: "Omite campos para conservarlos; `guardianId: null` desvincula al tutor. Los campos obligatorios no aceptan null."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StudentPatch' }
+      responses:
+        '200': { description: Estudiante actualizado parcialmente }
+        '400': { description: Campos inválidos o patch vacío }
+    delete:
+      tags: [Students]
+      summary: Elimina lógicamente un estudiante
+      responses:
+        '204': { description: Estudiante eliminado }
+  /students/by-guardian/{guardianId}:
+    get:
+      tags: [Students]
+      summary: Lista estudiantes asociados a un tutor
+      parameters:
+        - name: guardianId
+          in: path
+          required: true
+          schema: { type: integer, format: int64 }
+      responses:
+        '200': { description: Estudiantes del tutor }
+        '400': { description: Tutor inexistente }
+  /guardians:
+    get:
+      tags: [Guardians]
+      summary: Lista tutores paginados
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/Direction'
+      responses:
+        '200': { description: Página de tutores }
+    post:
+      tags: [Guardians]
+      summary: Registra un tutor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Guardian' }
+      responses:
+        '201': { description: Tutor creado }
+  /guardians/all:
+    get:
+      tags: [Guardians]
+      summary: Lista todos los tutores
+      responses:
+        '200': { description: Lista de tutores }
+  /guardians/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Guardians]
+      summary: Obtiene un tutor
+      responses:
+        '200': { description: Tutor encontrado }
+    put:
+      tags: [Guardians]
+      summary: Actualiza un tutor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Guardian' }
+      responses:
+        '200': { description: Tutor actualizado }
+    patch:
+      tags: [Guardians]
+      summary: Actualiza parcialmente un tutor
+      description: "Omite campos para conservarlos; los campos opcionales enviados como null se limpian."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/GuardianPatch' }
+      responses:
+        '200': { description: Tutor actualizado parcialmente }
+        '400': { description: Campos inválidos o patch vacío }
+    delete:
+      tags: [Guardians]
+      summary: Elimina lógicamente un tutor
+      responses:
+        '204': { description: Tutor eliminado }
+  /instructors:
+    get:
+      tags: [Instructors]
+      summary: Lista instructores paginados
+      parameters:
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/Size'
+        - $ref: '#/components/parameters/Sort'
+        - $ref: '#/components/parameters/Direction'
+      responses:
+        '200': { description: Página de instructores }
+    post:
+      tags: [Instructors]
+      summary: Registra un instructor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Instructor' }
+      responses:
+        '201': { description: Instructor creado }
+  /instructors/all:
+    get:
+      tags: [Instructors]
+      summary: Lista todos los instructores
+      responses:
+        '200': { description: Lista de instructores }
+  /instructors/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      tags: [Instructors]
+      summary: Obtiene un instructor
+      responses:
+        '200': { description: Instructor encontrado }
+    put:
+      tags: [Instructors]
+      summary: Actualiza un instructor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Instructor' }
+      responses:
+        '200': { description: Instructor actualizado }
+    patch:
+      tags: [Instructors]
+      summary: Actualiza parcialmente un instructor
+      description: "Omite campos para conservarlos; los campos opcionales enviados como null se limpian."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/InstructorPatch' }
+      responses:
+        '200': { description: Instructor actualizado parcialmente }
+        '400': { description: Campos inválidos o patch vacío }
+    delete:
+      tags: [Instructors]
+      summary: Elimina lógicamente un instructor
+      responses:
+        '204': { description: Instructor eliminado }
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, format: int64 }
+    Page:
+      name: page
+      in: query
+      schema: { type: integer, default: 0, minimum: 0 }
+    Size:
+      name: size
+      in: query
+      schema: { type: integer, default: 10, minimum: 1 }
+    Sort:
+      name: sort
+      in: query
+      schema: { type: string, default: id }
+    Direction:
+      name: direction
+      in: query
+      schema: { type: string, enum: [ASC, DESC], default: ASC }
+  schemas:
+    Student:
+      type: object
+      required: [firstName, lastName, birthDate]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        firstName: { type: string, maxLength: 100 }
+        lastName: { type: string, maxLength: 100 }
+        phone: { type: string, maxLength: 20, nullable: true }
+        email: { type: string, maxLength: 100, nullable: true }
+        birthDate: { type: string, format: date }
+        guardianId: { type: integer, format: int64, nullable: true }
+    Guardian:
+      type: object
+      required: [firstName, lastName]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        firstName: { type: string, maxLength: 100 }
+        lastName: { type: string, maxLength: 100 }
+        phone: { type: string, maxLength: 20, nullable: true }
+        email: { type: string, maxLength: 100, nullable: true }
+        relationship: { type: string, maxLength: 50, nullable: true }
+    Instructor:
+      type: object
+      required: [firstName, lastName]
+      properties:
+        id: { type: integer, format: int64, readOnly: true }
+        firstName: { type: string, maxLength: 100 }
+        lastName: { type: string, maxLength: 100 }
+        phone: { type: string, maxLength: 20, nullable: true }
+        email: { type: string, maxLength: 100, nullable: true }
+    StudentPatch:
+      type: object
+      additionalProperties: false
+      properties:
+        firstName: { type: string, maxLength: 100 }
+        lastName: { type: string, maxLength: 100 }
+        phone: { type: string, maxLength: 20, nullable: true }
+        email: { type: string, maxLength: 100, nullable: true }
+        birthDate: { type: string, format: date }
+        guardianId: { type: integer, format: int64, nullable: true }
+    GuardianPatch:
+      type: object
+      additionalProperties: false
+      properties:
+        firstName: { type: string, maxLength: 100 }
+        lastName: { type: string, maxLength: 100 }
+        phone: { type: string, maxLength: 20, nullable: true }
+        email: { type: string, maxLength: 100, nullable: true }
+        relationship: { type: string, maxLength: 50, nullable: true }
+    InstructorPatch:
+      type: object
+      additionalProperties: false
+      properties:
+        firstName: { type: string, maxLength: 100 }
+        lastName: { type: string, maxLength: 100 }
+        phone: { type: string, maxLength: 20, nullable: true }
+        email: { type: string, maxLength: 100, nullable: true }

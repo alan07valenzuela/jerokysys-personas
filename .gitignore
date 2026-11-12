@@ -1,0 +1,3 @@
+target/
+src/main/resources/config/private.properties
+*.log

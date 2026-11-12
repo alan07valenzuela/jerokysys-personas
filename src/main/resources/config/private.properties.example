@@ -1,0 +1,5 @@
+# Copiar como private.properties y completar con las credenciales locales.
+db.url=jdbc:postgresql://<host>:<port>/<database>
+db.username=<usuario>
+db.password=<password>
+JWT_SECRET=<mismo-secreto-que-auth-y-gateway>
