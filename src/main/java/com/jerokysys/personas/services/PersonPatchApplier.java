@@ -28,6 +28,12 @@ final class PersonPatchApplier {
         if (patch.isEmailPresent()) {
             person.setEmail(patch.getEmail());
         }
+        if (patch.isRucPresent()) {
+            person.setRuc(patch.getRuc());
+        }
+        if (patch.isAddressPresent()) {
+            person.setAddress(patch.getAddress());
+        }
     }
 
     static void requireChanges(boolean hasChanges) {

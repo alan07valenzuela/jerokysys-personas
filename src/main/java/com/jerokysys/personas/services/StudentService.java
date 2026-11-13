@@ -90,6 +90,13 @@ public class StudentService extends AbstractBaseService<Student, StudentDTO, Pag
         return mapper.toDtoList(studentRepo.findByGuardian_Id(guardianId));
     }
 
+    public List<StudentDTO> search(String query) {
+        String value = query == null ? "" : query.trim();
+        return mapper.toDtoList(studentRepo
+                .findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCaseOrRucContainingIgnoreCase(
+                        value, value, value));
+    }
+
     @Override
     public List<StudentDTO> getAll() {
         List<StudentDTO> list = super.getAll();
