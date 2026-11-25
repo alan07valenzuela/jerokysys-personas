@@ -74,6 +74,13 @@ public class GuardianService extends AbstractBaseService<Guardian, GuardianDTO, 
         return list;
     }
 
+    public List<GuardianDTO> search(String query) {
+        String value = query == null ? "" : query.trim();
+        return mapper.toDtoList(guardianRepo
+                .findByFirstNameContainingIgnoreCaseOrLastNameContainingIgnoreCaseOrRucContainingIgnoreCase(
+                        value, value, value));
+    }
+
     @Override
     @Cacheable(value = RedisCacheConfig.CACHE_GUARDIAN, key = "#id")
     public GuardianDTO getById(Long id) {
