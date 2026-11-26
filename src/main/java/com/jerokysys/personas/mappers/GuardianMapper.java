@@ -1,5 +1,7 @@
 package com.jerokysys.personas.mappers;
 
+import java.util.List;
+
 import org.mapstruct.BeanMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -13,6 +15,8 @@ import com.jerokysys.dto.GuardianDTO;
 public interface GuardianMapper {
 
     GuardianDTO toDto(Guardian entity);
+
+    List<GuardianDTO> toDtoList(List<Guardian> entities);
 
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "students", ignore = true)

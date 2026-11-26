@@ -1,10 +1,14 @@
 package com.jerokysys.personas.controllers;
 
+import java.util.List;
+
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.jerokysys.commons.common.PagedFilter;
@@ -23,6 +27,11 @@ public class GuardianController extends BaseController<Guardian, GuardianDTO, Pa
 
     public GuardianController(GuardianService guardianService) {
         super(guardianService);
+    }
+
+    @GetMapping("/search")
+    public Response<List<GuardianDTO>> search(@RequestParam String q) {
+        return Response.success(service.search(q));
     }
 
     @PatchMapping("/{id}")
