@@ -30,8 +30,6 @@ O ejecutar el backend completo con `./run-backend.ps1`. El servicio se registra 
 Las rutas base son `/students`, `/guardians` e `/instructors`. Cada recurso tiene CRUD, listado `/all` y listado paginado en su ruta base. Por el gateway se accede bajo `/api/v1`, por ejemplo:
 
 - `POST /api/v1/students` — crea estudiante (`firstName`, `lastName`, `birthDate`; `guardianId` opcional).
-- `GET /api/v1/students/search?q=...` — busca por nombre, apellido o RUC.
-- `GET /api/v1/guardians/search?q=...` — busca tutores por nombre, apellido o RUC.
 - `GET /api/v1/students/{id}` — obtiene estudiante.
 - `PUT /api/v1/students/{id}` — actualiza estudiante; `guardianId: null` quita el tutor.
 - `PATCH /api/v1/students/{id}` — actualiza solo los campos enviados; `guardianId: null` quita el tutor.
@@ -39,7 +37,7 @@ Las rutas base son `/students`, `/guardians` e `/instructors`. Cada recurso tien
 - `DELETE /api/v1/students/{id}` — borrado lógico.
 - Tutores e instructores usan el mismo CRUD y `PATCH /{id}` bajo `/api/v1/guardians` y `/api/v1/instructors`.
 
-En `PATCH`, los campos omitidos conservan su valor. Enviar `null` limpia los campos opcionales (`phone`, `email`, `ruc`, `address`, `relationship` y `guardianId`); `firstName`, `lastName` y `birthDate` no aceptan `null`. Un objeto vacío se rechaza.
+En `PATCH`, los campos omitidos conservan su valor. Enviar `null` limpia los campos opcionales (`phone`, `email`, `relationship` y `guardianId`); `firstName`, `lastName` y `birthDate` no aceptan `null`. Un objeto vacío se rechaza.
 
 Todos los endpoints de negocio requieren JWT y rol `ADMIN` o `SECRETARY`. Los borrados son lógicos, según `AbstractBaseService`. Las relaciones con estudiantes y clases no se serializan como colecciones: se exponen las referencias necesarias y sus asociaciones se administran desde sus respectivos servicios.
 
